@@ -1,12 +1,18 @@
-# Estuary CDC Demo — Postgres → Estuary → Snowflake
+# Postgres to Snowflake CDC Demo: Real-Time Replication with Estuary
 
-A self-contained, one-command demo of real-time change data capture. Terraform
-stands up an RDS Postgres instance, ShadowTraffic streams realistic inserts and
-updates into it, Estuary captures the changes via logical replication, and
-a Snowflake materialization lands them in append-only tables.
+A self-contained, one-command demo of real-time change data capture (CDC) from PostgreSQL to Snowflake. Terraform stands up an AWS RDS Postgres instance, ShadowTraffic streams realistic inserts and updates into it, Estuary captures the changes via Postgres logical replication, and a Snowflake materialization lands them in append-only tables, with rows appearing in Snowflake within seconds.
 
 Everything spins up with `./scripts/start.sh` and tears down cleanly with
-`./scripts/teardown.sh` — no orphaned cloud resources.
+`./scripts/teardown.sh`, so no cloud resources are left behind.
+
+**Use this demo to see:**
+- How to set up Postgres logical replication (publication, replication slot) for CDC
+- How Estuary captures inserts and updates from Postgres in real time
+- How changes land in Snowflake with low latency, and how to trade latency for warehouse cost
+
+**Related resources:**
+- [How to move data from Postgres to Snowflake](https://estuary.dev/blog/postgres-to-snowflake/)
+- [Tutorial: PostgreSQL CDC to Snowflake (Estuary docs)](https://docs.estuary.dev/getting-started/tutorials/postgresql_cdc_to_snowflake/)
 
 ## Architecture
 
